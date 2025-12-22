@@ -28,12 +28,11 @@ class TennisGame1 implements TennisGame
 
     public function getScore(): string
     {
-        if ($this->player1Score === $this->player2Score) {
-            return $this->equalScore();
-        } elseif ($this->player1Score >= 4 || $this->player2Score >= 4) {
-            return $this->advantageOrWin();
-        } 
-        return $this->scoreDescription();
+        return match (true) {
+            $this->player1Score === $this->player2Score => $this->equalScore(),
+            $this->player1Score >= 4 || $this->player2Score >= 4 => $this->advantageOrWin(),
+            default => $this->scoreDescription(),
+        };
     }
 
     private function equalScore(): string 
@@ -49,14 +48,12 @@ class TennisGame1 implements TennisGame
     private function advantageOrWin(): string
     {
         $minusResult = $this->player1Score - $this->player2Score;
-        if ($minusResult === 1) {
-            return 'Advantage ' . $this->player1Name;
-        } elseif ($minusResult === -1) {
-            return 'Advantage ' . $this->player2Name;
-        } elseif ($minusResult >= 2) {
-            return 'Win for ' . $this->player1Name;
-        }
-        return 'Win for ' . $this->player2Name;
+        return match (true) {
+            $minusResult === 1  => 'Advantage ' . $this->player1Name,
+            $minusResult === -1 => 'Advantage ' . $this->player2Name,
+            $minusResult >= 2   => 'Win for ' . $this->player1Name,
+            default => 'Win for ' . $this->player2Name,
+        };
     }
 
 
@@ -71,7 +68,8 @@ class TennisGame1 implements TennisGame
             0 => 'Love',
             1 => 'Fifteen',
             2 => 'Thirty',
-            3 => 'Forty'
+            3 => 'Forty',
+            default => throw new \InvalidArgumentException('Invalid score value'),
         };
     }
 }
