@@ -18,7 +18,7 @@ class TennisGame1 implements TennisGame
 
     public function wonPoint(string $playerName): void
     {
-        if ($playerName === 'player1') {
+        if ($playerName === $this->player1Name) {
             $this->m_score1++;
             return;
         }
@@ -51,13 +51,13 @@ class TennisGame1 implements TennisGame
     {
         $minusResult = $this->m_score1 - $this->m_score2;
         if ($minusResult === 1) {
-            return 'Advantage player1';
+            return 'Advantage ' . $this->player1Name;
         } elseif ($minusResult === -1) {
-            return 'Advantage player2';
+            return 'Advantage ' . $this->player2Name;
         } elseif ($minusResult >= 2) {
-            return 'Win for player1';
-        } 
-        return 'Win for player2';
+            return 'Win for ' . $this->player1Name;
+        }
+        return 'Win for ' . $this->player2Name;
     }
 
 
