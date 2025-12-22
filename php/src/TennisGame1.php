@@ -34,7 +34,7 @@ class TennisGame1 implements TennisGame
         } elseif ($this->m_score1 >= 4 || $this->m_score2 >= 4) {
             return $this->advantageOrWin();
         } 
-        return $this->scoreDescription($score);
+        return $this->scoreDescription();
     }
 
     private function equalScore(): string 
@@ -61,22 +61,12 @@ class TennisGame1 implements TennisGame
     }
 
 
-    private function scoreDescription($score): string
+    private function scoreDescription(): string
     {
-        $score = '';
-        for ($i = 1; $i < 3; $i++) {
-            if ($i === 1) {
-                $tempScore = $this->m_score1;
-            } else {
-                $score .= '-';
-                $tempScore = $this->m_score2;
-            }
-          $score .= $this->describeScore($tempScore);
-        }
-        return $score;
+        return $this->describeScore($this->m_score1) . '-' . $this->describeScore($this->m_score2);
     }
 
-    private function describeScore($score): string
+    private function describeScore(int $score): string
     {
         return match($score){
             0 => 'Love',
