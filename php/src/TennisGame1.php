@@ -33,31 +33,8 @@ class TennisGame1 implements TennisGame
             return $this->equalScore();
         } elseif ($this->m_score1 >= 4 || $this->m_score2 >= 4) {
             return $this->advantageOrWin();
-        } else {
-            for ($i = 1; $i < 3; $i++) {
-                if ($i === 1) {
-                    $tempScore = $this->m_score1;
-                } else {
-                    $score .= '-';
-                    $tempScore = $this->m_score2;
-                }
-                switch ($tempScore) {
-                    case 0:
-                        $score .= 'Love';
-                        break;
-                    case 1:
-                        $score .= 'Fifteen';
-                        break;
-                    case 2:
-                        $score .= 'Thirty';
-                        break;
-                    case 3:
-                        $score .= 'Forty';
-                        break;
-                }
-            }
-        }
-        return $score;
+        } 
+        return $this->scoreDescription($score);
     }
 
     private function equalScore(): string 
@@ -81,5 +58,34 @@ class TennisGame1 implements TennisGame
             return 'Win for player1';
         } 
         return 'Win for player2';
+    }
+
+
+    private function scoreDescription($score): string
+    {
+        $score = '';
+        for ($i = 1; $i < 3; $i++) {
+            if ($i === 1) {
+                $tempScore = $this->m_score1;
+            } else {
+                $score .= '-';
+                $tempScore = $this->m_score2;
+            }
+            switch ($tempScore) {
+                case 0:
+                    $score .= 'Love';
+                    break;
+                case 1:
+                    $score .= 'Fifteen';
+                    break;
+                case 2:
+                    $score .= 'Thirty';
+                    break;
+                case 3:
+                    $score .= 'Forty';
+                    break;
+            }
+        }
+        return $score;
     }
 }
