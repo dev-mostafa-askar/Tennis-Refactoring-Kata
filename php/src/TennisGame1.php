@@ -6,9 +6,9 @@ namespace TennisGame;
 
 class TennisGame1 implements TennisGame
 {
-    private int $m_score1 = 0;
+    private int $player1Score = 0;
 
-    private int $m_score2 = 0;
+    private int $player2Score = 0;
 
     public function __construct(
         private string $player1Name,
@@ -19,19 +19,18 @@ class TennisGame1 implements TennisGame
     public function wonPoint(string $playerName): void
     {
         if ($playerName === $this->player1Name) {
-            $this->m_score1++;
+            $this->player1Score++;
             return;
         }
 
-        $this->m_score2++;
+        $this->player2Score++;
     }
 
     public function getScore(): string
     {
-        $score = '';
-        if ($this->m_score1 === $this->m_score2) {
+        if ($this->player1Score === $this->player2Score) {
             return $this->equalScore();
-        } elseif ($this->m_score1 >= 4 || $this->m_score2 >= 4) {
+        } elseif ($this->player1Score >= 4 || $this->player2Score >= 4) {
             return $this->advantageOrWin();
         } 
         return $this->scoreDescription();
@@ -39,7 +38,7 @@ class TennisGame1 implements TennisGame
 
     private function equalScore(): string 
     {
-        return match ($this->m_score1) {
+        return match ($this->player1Score) {
                 0 => 'Love-All',
                 1 => 'Fifteen-All',
                 2 => 'Thirty-All',
@@ -49,7 +48,7 @@ class TennisGame1 implements TennisGame
 
     private function advantageOrWin(): string
     {
-        $minusResult = $this->m_score1 - $this->m_score2;
+        $minusResult = $this->player1Score - $this->player2Score;
         if ($minusResult === 1) {
             return 'Advantage ' . $this->player1Name;
         } elseif ($minusResult === -1) {
@@ -63,7 +62,7 @@ class TennisGame1 implements TennisGame
 
     private function scoreDescription(): string
     {
-        return $this->describeScore($this->m_score1) . '-' . $this->describeScore($this->m_score2);
+        return $this->describeScore($this->player1Score) . '-' . $this->describeScore($this->player2Score);
     }
 
     private function describeScore(int $score): string
