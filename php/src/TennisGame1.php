@@ -20,9 +20,10 @@ class TennisGame1 implements TennisGame
     {
         if ($playerName === 'player1') {
             $this->m_score1++;
-        } else {
-            $this->m_score2++;
+            return;
         }
+
+        $this->m_score2++;
     }
 
     public function getScore(): string
