@@ -6,9 +6,9 @@ namespace TennisGame;
 
 class TennisGame1 implements TennisGame
 {
-    private int $m_score1 = 0;
+    private int $player1Score = 0;
 
-    private int $m_score2 = 0;
+    private int $player2Score = 0;
 
     public function __construct(
         private string $player1Name,
@@ -18,58 +18,58 @@ class TennisGame1 implements TennisGame
 
     public function wonPoint(string $playerName): void
     {
-        if ($playerName === 'player1') {
-            $this->m_score1++;
-        } else {
-            $this->m_score2++;
+        if ($playerName === $this->player1Name) {
+            $this->player1Score++;
+            return;
         }
+
+        $this->player2Score++;
     }
 
     public function getScore(): string
     {
-        $score = '';
-        if ($this->m_score1 === $this->m_score2) {
-            $score = match ($this->m_score1) {
+        return match (true) {
+            $this->player1Score === $this->player2Score => $this->equalScore(),
+            $this->player1Score >= 4 || $this->player2Score >= 4 => $this->advantageOrWin(),
+            default => $this->scoreDescription(),
+        };
+    }
+
+    private function equalScore(): string 
+    {
+        return match ($this->player1Score) {
                 0 => 'Love-All',
                 1 => 'Fifteen-All',
                 2 => 'Thirty-All',
                 default => 'Deuce',
             };
-        } elseif ($this->m_score1 >= 4 || $this->m_score2 >= 4) {
-            $minusResult = $this->m_score1 - $this->m_score2;
-            if ($minusResult === 1) {
-                $score = 'Advantage player1';
-            } elseif ($minusResult === -1) {
-                $score = 'Advantage player2';
-            } elseif ($minusResult >= 2) {
-                $score = 'Win for player1';
-            } else {
-                $score = 'Win for player2';
-            }
-        } else {
-            for ($i = 1; $i < 3; $i++) {
-                if ($i === 1) {
-                    $tempScore = $this->m_score1;
-                } else {
-                    $score .= '-';
-                    $tempScore = $this->m_score2;
-                }
-                switch ($tempScore) {
-                    case 0:
-                        $score .= 'Love';
-                        break;
-                    case 1:
-                        $score .= 'Fifteen';
-                        break;
-                    case 2:
-                        $score .= 'Thirty';
-                        break;
-                    case 3:
-                        $score .= 'Forty';
-                        break;
-                }
-            }
-        }
-        return $score;
+    }
+
+    private function advantageOrWin(): string
+    {
+        $minusResult = $this->player1Score - $this->player2Score;
+        return match (true) {
+            $minusResult === 1  => 'Advantage ' . $this->player1Name,
+            $minusResult === -1 => 'Advantage ' . $this->player2Name,
+            $minusResult >= 2   => 'Win for ' . $this->player1Name,
+            default => 'Win for ' . $this->player2Name,
+        };
+    }
+
+
+    private function scoreDescription(): string
+    {
+        return $this->describeScore($this->player1Score) . '-' . $this->describeScore($this->player2Score);
+    }
+
+    private function describeScore(int $score): string
+    {
+        return match($score){
+            0 => 'Love',
+            1 => 'Fifteen',
+            2 => 'Thirty',
+            3 => 'Forty',
+            default => throw new \InvalidArgumentException('Invalid score value'),
+        };
     }
 }
