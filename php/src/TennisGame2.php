@@ -22,36 +22,23 @@ class TennisGame2 implements TennisGame
 
     public function getScore(): string
     {
-        $score = '';
-        if ($this->playerOnePoint === $this->playerTwoPoint) {
-            $score = $this->mapScores($this->playerOnePoint, true);
-        }
-
-        if (($this->playerOnePoint > 0 && $this->playerTwoPoint === 0) || ($this->playerTwoPoint > 0 && $this->playerOnePoint === 0)) {
-            $score = "{$this->mapScores($this->playerOnePoint)}-{$this->mapScores($this->playerTwoPoint)}";
-        }
-
-        if (($this->playerOnePoint > $this->playerTwoPoint && $this->playerOnePoint < 4) || ($this->playerTwoPoint > $this->playerOnePoint && $this->playerTwoPoint < 4)) {
-            $score = "{$this->mapScores($this->playerOnePoint)}-{$this->mapScores($this->playerTwoPoint)}";
-        }
-
         if ($this->playerOnePoint > $this->playerTwoPoint && $this->playerTwoPoint >= 3) {
-            $score = 'Advantage player1';
+            return 'Advantage player1';
         }
 
         if ($this->playerTwoPoint > $this->playerOnePoint && $this->playerOnePoint >= 3) {
-            $score = 'Advantage player2';
+            return 'Advantage player2';
         }
 
         if ($this->playerOnePoint >= 4 && $this->playerTwoPoint >= 0 && ($this->playerOnePoint - $this->playerTwoPoint) >= 2) {
-            $score = 'Win for player1';
+            return 'Win for player1';
         }
 
         if ($this->playerTwoPoint >= 4 && $this->playerOnePoint >= 0 && ($this->playerTwoPoint - $this->playerOnePoint) >= 2) {
-            $score = 'Win for player2';
+            return 'Win for player2';
         }
 
-        return $score;
+        return $this->mapScores($this->playerOnePoint, true);
     }
 
     public function wonPoint(string $player): void
