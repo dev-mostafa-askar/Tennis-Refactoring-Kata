@@ -23,19 +23,19 @@ class TennisGame2 implements TennisGame
     public function getScore(): string
     {
         if ($this->playerOnePoint > $this->playerTwoPoint && $this->playerTwoPoint >= 3) {
-            return 'Advantage player1';
+            return "Advantage $this->playerOneName";
         }
 
         if ($this->playerTwoPoint > $this->playerOnePoint && $this->playerOnePoint >= 3) {
-            return 'Advantage player2';
+            return "Advantage $this->playerTwoName";
         }
 
         if ($this->playerOnePoint >= 4 && $this->playerTwoPoint >= 0 && ($this->playerOnePoint - $this->playerTwoPoint) >= 2) {
-            return 'Win for player1';
+            return "Win for $this->playerOneName";
         }
 
         if ($this->playerTwoPoint >= 4 && $this->playerOnePoint >= 0 && ($this->playerTwoPoint - $this->playerOnePoint) >= 2) {
-            return 'Win for player2';
+            return "Win for $this->playerTwoName";
         }
 
         return $this->mapScores($this->playerOnePoint, true);
