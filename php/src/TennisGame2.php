@@ -28,18 +28,7 @@ class TennisGame2 implements TennisGame
         }
 
         if ($this->playerOnePoint > 0 && $this->playerTwoPoint === 0) {
-            if ($this->playerOnePoint === 1) {
-                $this->playerOneResult = 'Fifteen';
-            }
-            if ($this->playerOnePoint === 2) {
-                $this->playerOneResult = 'Thirty';
-            }
-            if ($this->playerOnePoint === 3) {
-                $this->playerOneResult = 'Forty';
-            }
-
-            $this->playerTwoResult = 'Love';
-            $score = "{$this->playerOneResult}-{$this->playerTwoResult}";
+            $score = "{$this->mapScores($this->playerOnePoint)}-{$this->mapScores($this->playerTwoPoint)}";
         }
 
         if ($this->playerTwoPoint > 0 && $this->playerOnePoint === 0) {
@@ -144,7 +133,9 @@ class TennisGame2 implements TennisGame
     {
         switch($score){
             case 0: 
-                return 'Love-All';
+                if($areEquals)
+                    return 'Love-All';
+                return 'Love';
             case 1: 
                 if($areEquals) 
                     return 'Fifteen-All';
