@@ -24,20 +24,7 @@ class TennisGame2 implements TennisGame
     {
         $score = '';
         if ($this->playerOnePoint === $this->playerTwoPoint && $this->playerOnePoint < 4) {
-            if ($this->playerOnePoint === 0) {
-                $score = 'Love';
-            }
-            if ($this->playerOnePoint === 1) {
-                $score = 'Fifteen';
-            }
-            if ($this->playerOnePoint === 2) {
-                $score = 'Thirty';
-            }
-            $score .= '-All';
-        }
-
-        if ($this->playerOnePoint === $this->playerTwoPoint && $this->playerOnePoint >= 3) {
-            $score = 'Deuce';
+            $score = $this->mapScores($this->playerOnePoint, true);
         }
 
         if ($this->playerOnePoint > 0 && $this->playerTwoPoint === 0) {
@@ -151,5 +138,31 @@ class TennisGame2 implements TennisGame
     private function P2Score(): void
     {
         $this->playerTwoPoint++;
+    }
+
+    private function mapScores(int $score, $areEquals = false)
+    {
+        switch($score){
+            case 0: 
+                return 'Love-All';
+            case 1: 
+                if($areEquals) 
+                    return 'Fifteen-All';
+                return 'Fifteen';
+            case 2: 
+                if($areEquals) 
+                    return 'Thirty-All';
+                return 'Thirty';
+            case 3: 
+                if($areEquals) 
+                    return 'Deuce'; 
+                return 'Forty';
+            case 4: 
+                if($areEquals) 
+                    return 'Deuce';
+            default: 
+                if($areEquals)
+                    return 'Deuce';
+        }
     }
 }
