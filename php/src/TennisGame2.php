@@ -30,21 +30,9 @@ class TennisGame2 implements TennisGame
         if (($this->playerOnePoint > 0 && $this->playerTwoPoint === 0) || ($this->playerTwoPoint > 0 && $this->playerOnePoint === 0)) {
             $score = "{$this->mapScores($this->playerOnePoint)}-{$this->mapScores($this->playerTwoPoint)}";
         }
-        
-        if ($this->playerOnePoint > $this->playerTwoPoint && $this->playerOnePoint < 4) {
-            if ($this->playerOnePoint === 2) {
-                $this->playerOneResult = 'Thirty';
-            }
-            if ($this->playerOnePoint === 3) {
-                $this->playerOneResult = 'Forty';
-            }
-            if ($this->playerTwoPoint === 1) {
-                $this->playerTwoResult = 'Fifteen';
-            }
-            if ($this->playerTwoPoint === 2) {
-                $this->playerTwoResult = 'Thirty';
-            }
-            $score = "{$this->playerOneResult}-{$this->playerTwoResult}";
+
+        if (($this->playerOnePoint > $this->playerTwoPoint && $this->playerOnePoint < 4)) {
+            $score = "{$this->mapScores($this->playerOnePoint)}-{$this->mapScores($this->playerTwoPoint)}";
         }
 
         if ($this->playerTwoPoint > $this->playerOnePoint && $this->playerTwoPoint < 4) {
