@@ -23,7 +23,7 @@ class TennisGame2 implements TennisGame
     public function getScore(): string
     {
         $score = '';
-        if ($this->playerOnePoint === $this->playerTwoPoint && $this->playerOnePoint < 4) {
+        if ($this->playerOnePoint === $this->playerTwoPoint) {
             $score = $this->mapScores($this->playerOnePoint, true);
         }
 
