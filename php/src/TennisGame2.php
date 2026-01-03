@@ -18,7 +18,6 @@ class TennisGame2 implements TennisGame
 
     public function getScore(): string
     {
-        $score = '';
         if ($this->playerOnePoint === $this->playerTwoPoint) {
             return $this->mapScores($this->playerOnePoint, true);
         }
@@ -27,14 +26,14 @@ class TennisGame2 implements TennisGame
             $diff = abs($this->playerOnePoint - $this->playerTwoPoint);
             if($diff >= 2){
                 if($this->playerOnePoint > $this->playerTwoPoint){
-                    return 'Win for player1';
+                    return 'Win for '. $this->playerOneName;
                 } 
-                return 'Win for player2';
+                return 'Win for '. $this->playerTwoName;
             }
             if($this->playerOnePoint > $this->playerTwoPoint){
-                return 'Advantage player1';
+                return 'Advantage '. $this->playerOneName;
             } 
-            return 'Advantage player2';
+            return 'Advantage '. $this->playerTwoName;
 
         }
 
