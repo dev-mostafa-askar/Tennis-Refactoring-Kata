@@ -6,118 +6,39 @@ namespace TennisGame;
 
 class TennisGame2 implements TennisGame
 {
-    private int $P1point = 0;
+    private int $playerOnePoint = 0;
 
-    private int $P2point = 0;
-
-    private string $P1res = '';
-
-    private string $P2res = '';
+    private int $playerTwoPoint = 0;
 
     public function __construct(
-        private string $player1Name,
-        private string $player2Name
+        private string $playerOneName,
+        private string $playerTwoName
     ) {
     }
 
     public function getScore(): string
     {
-        $score = '';
-        if ($this->P1point === $this->P2point && $this->P1point < 4) {
-            if ($this->P1point === 0) {
-                $score = 'Love';
-            }
-            if ($this->P1point === 1) {
-                $score = 'Fifteen';
-            }
-            if ($this->P1point === 2) {
-                $score = 'Thirty';
-            }
-            $score .= '-All';
+        if ($this->playerOnePoint === $this->playerTwoPoint) {
+            return $this->mapScores($this->playerOnePoint, true);
         }
 
-        if ($this->P1point === $this->P2point && $this->P1point >= 3) {
-            $score = 'Deuce';
+        if($this->playerOnePoint >= 4 || $this->playerTwoPoint >= 4){
+            $diff = abs($this->playerOnePoint - $this->playerTwoPoint);
+            if($diff >= 2){
+                if($this->playerOnePoint > $this->playerTwoPoint){
+                    return 'Win for '. $this->playerOneName;
+                } 
+                return 'Win for '. $this->playerTwoName;
+            }
+            if($this->playerOnePoint > $this->playerTwoPoint){
+                return 'Advantage '. $this->playerOneName;
+            } 
+            return 'Advantage '. $this->playerTwoName;
+
         }
 
-        if ($this->P1point > 0 && $this->P2point === 0) {
-            if ($this->P1point === 1) {
-                $this->P1res = 'Fifteen';
-            }
-            if ($this->P1point === 2) {
-                $this->P1res = 'Thirty';
-            }
-            if ($this->P1point === 3) {
-                $this->P1res = 'Forty';
-            }
+        return "{$this->mapScores($this->playerOnePoint)}-{$this->mapScores($this->playerTwoPoint)}";
 
-            $this->P2res = 'Love';
-            $score = "{$this->P1res}-{$this->P2res}";
-        }
-
-        if ($this->P2point > 0 && $this->P1point === 0) {
-            if ($this->P2point === 1) {
-                $this->P2res = 'Fifteen';
-            }
-            if ($this->P2point === 2) {
-                $this->P2res = 'Thirty';
-            }
-            if ($this->P2point === 3) {
-                $this->P2res = 'Forty';
-            }
-            $this->P1res = 'Love';
-            $score = "{$this->P1res}-{$this->P2res}";
-        }
-
-        if ($this->P1point > $this->P2point && $this->P1point < 4) {
-            if ($this->P1point === 2) {
-                $this->P1res = 'Thirty';
-            }
-            if ($this->P1point === 3) {
-                $this->P1res = 'Forty';
-            }
-            if ($this->P2point === 1) {
-                $this->P2res = 'Fifteen';
-            }
-            if ($this->P2point === 2) {
-                $this->P2res = 'Thirty';
-            }
-            $score = "{$this->P1res}-{$this->P2res}";
-        }
-
-        if ($this->P2point > $this->P1point && $this->P2point < 4) {
-            if ($this->P2point === 2) {
-                $this->P2res = 'Thirty';
-            }
-            if ($this->P2point === 3) {
-                $this->P2res = 'Forty';
-            }
-            if ($this->P1point === 1) {
-                $this->P1res = 'Fifteen';
-            }
-            if ($this->P1point === 2) {
-                $this->P1res = 'Thirty';
-            }
-            $score = "{$this->P1res}-{$this->P2res}";
-        }
-
-        if ($this->P1point > $this->P2point && $this->P2point >= 3) {
-            $score = 'Advantage player1';
-        }
-
-        if ($this->P2point > $this->P1point && $this->P1point >= 3) {
-            $score = 'Advantage player2';
-        }
-
-        if ($this->P1point >= 4 && $this->P2point >= 0 && ($this->P1point - $this->P2point) >= 2) {
-            $score = 'Win for player1';
-        }
-
-        if ($this->P2point >= 4 && $this->P1point >= 0 && ($this->P2point - $this->P1point) >= 2) {
-            $score = 'Win for player2';
-        }
-
-        return $score;
     }
 
     public function wonPoint(string $player): void
@@ -145,11 +66,39 @@ class TennisGame2 implements TennisGame
 
     private function P1Score(): void
     {
-        $this->P1point++;
+        $this->playerOnePoint++;
     }
 
     private function P2Score(): void
     {
-        $this->P2point++;
+        $this->playerTwoPoint++;
+    }
+
+    private function mapScores(int $score, $areEquals = false)
+    {
+        switch($score){
+            case 0: 
+                if($areEquals)
+                    return 'Love-All';
+                return 'Love';
+            case 1: 
+                if($areEquals) 
+                    return 'Fifteen-All';
+                return 'Fifteen';
+            case 2: 
+                if($areEquals) 
+                    return 'Thirty-All';
+                return 'Thirty';
+            case 3: 
+                if($areEquals) 
+                    return 'Deuce'; 
+                return 'Forty';
+            case 4: 
+                if($areEquals) 
+                    return 'Deuce';
+            default: 
+                if($areEquals)
+                    return 'Deuce';
+        }
     }
 }
