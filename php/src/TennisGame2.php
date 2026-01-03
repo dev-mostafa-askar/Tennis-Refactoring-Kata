@@ -10,10 +10,6 @@ class TennisGame2 implements TennisGame
 
     private int $playerTwoPoint = 0;
 
-    private string $playerOneResult = '';
-
-    private string $playerTwoResult = '';
-
     public function __construct(
         private string $playerOneName,
         private string $playerTwoName
